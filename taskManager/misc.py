@@ -19,6 +19,7 @@
 """
 
 import os
+import shutil
 
 
 def store_uploaded_file(title, uploaded_file):
@@ -30,12 +31,7 @@ def store_uploaded_file(title, uploaded_file):
 
     # A1: Injection (shell)
     # Let's avoid the file corruption race condition!
-    os.system(
-        "mv " +
-        uploaded_file.temporary_file_path() +
-        " " +
-        "%s/%s" %
-        (upload_dir_path,
-         title))
+    shutil.move(uploaded_file.temporary_file_path(),
+                os.path.join(upload_dir_path, title))
 
     return '/static/taskManager/uploads/%s' % (title)

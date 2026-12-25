@@ -21,7 +21,7 @@ BASE_DIR = os.path.dirname(os.path.dirname(__file__))
 # See https://docs.djangoproject.com/en/1.7/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = '0yxzudryd8)-%)(fz&7q-!v&cq1u6vbfoc4u7@u_&i)b@4eh^q'
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "dev-only-insecure-key")
 
 # A5: Security Misconfiguration
 # SECURITY WARNING: don't run with debug turned on in production!
@@ -106,5 +106,5 @@ SESSION_ENGINE = "django.contrib.sessions.backends.signed_cookies"
 EMAIL_PORT = 1025
 
 # Needs compatibility with older Django!
-SESSION_SERIALIZER = "django.contrib.sessions.serializers.PickleSerializer"
-SESSION_COOKIE_HTTPONLY = False
+SESSION_SERIALIZER = "django.contrib.sessions.serializers.JSONSerializer"
+SESSION_COOKIE_HTTPONLY = True

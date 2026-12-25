@@ -181,8 +181,8 @@ def upload(request, project_id):
             #A1 - Injection (SQLi)
             curs = connection.cursor()
             curs.execute(
-                "insert into taskManager_file ('name','path','project_id') values ('%s','%s',%s)" %
-                (name, upload_path, project_id))
+                "insert into taskManager_file (name, path, project_id) values (%s, %s, %s)",
+                [name, upload_path, project_id])
 
             # file = File(
             #name = name,
@@ -384,7 +384,11 @@ def project_delete(request, project_id):
 
 def logout_view(request):
     logout(request)
-    return redirect(request.GET.get('redirect', '/taskManager/'))
+    from django.utils.http import is_safe_url
+    url = request.GET.get('redirect', '/taskManager/')
+    if not is_safe_url(url, host=request.get_host()):
+        url = '/taskManager/'
+    return redirect(url)
 
 
 def login(request):
