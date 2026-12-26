@@ -1,0 +1,15 @@
+services:
+  app:
+    build: .
+    networks: [isolated]
+  proxy:
+    image: alpine/socat
+    command: TCP-LISTEN:8000,fork,reuseaddr TCP:app:8000
+    ports: ["127.0.0.1:8000:8000"]
+    networks: [isolated, local]
+    depends_on: [app]
+
+networks:
+  isolated:
+    internal: true
+  local: {}
