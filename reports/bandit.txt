@@ -1,0 +1,41 @@
+Run started:2026-12-26 23:45:48.163530+00:00
+
+Test results:
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: ''
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: /src/taskManager/views.py:754:42
+753	                userprofile.reset_token_expiration = timezone.now()
+754	                userprofile.reset_token = ''
+755	                userprofile.save()
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: ''
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: /src/taskManager/views.py:770:34
+769	        userprofile.user.set_password(new_password)
+770	        userprofile.reset_token = ''
+771	        userprofile.reset_token_expiration = timezone.now()
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 1749
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 2
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 2
+		High: 0
+Files skipped (0):

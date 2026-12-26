@@ -19,6 +19,9 @@
 """
 
 import os
+import shutil
+
+from django.core.exceptions import SuspiciousOperation
 
 
 def store_uploaded_file(title, uploaded_file):
@@ -28,14 +31,12 @@ def store_uploaded_file(title, uploaded_file):
     if not os.path.exists(upload_dir_path):
         os.makedirs(upload_dir_path)
 
-    # A1: Injection (shell)
-    # Let's avoid the file corruption race condition!
-    os.system(
-        "mv " +
-        uploaded_file.temporary_file_path() +
-        " " +
-        "%s/%s" %
-        (upload_dir_path,
-         title))
+    safe_name = os.path.basename(title)
+    dest_path = os.path.realpath(os.path.join(upload_dir_path, safe_name))
+    allowed_root = os.path.realpath(upload_dir_path) + os.sep
+    if safe_name != title or not dest_path.startswith(allowed_root):
+        raise SuspiciousOperation("Invalid upload file name")
 
-    return '/static/taskManager/uploads/%s' % (title)
+    shutil.move(uploaded_file.temporary_file_path(), dest_path)
+
+    return '/static/taskManager/uploads/%s' % (safe_name)
